@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class Person {
+        constructor(f, l, a) {
+          this.firstName = f;
+          this.lastName = l;
+          this.age = a;
+        }
+
+        showDetails() {
+          // console.log(`Firstname: ${this.firstName}`);
+          // console.log(`Lastname: ${this.lastName}`);
+          // console.log(`Age: ${this.age}`);
+
+          console.log(
+            `Nama saya ${this.firstName} ${this.lastName} dan umur saya ${this.age} tahun`
+          );
+        }
+      }
+
+      // membuat objek
+      const person1 = new Person("Lamira", "Zahirah", 4);
+      const person2 = new Person("Silmi", "Faris", 31);
+      person1.showDetails();
+      person2.showDetails();
+
+      console.log(person1);
+
+      // praktikum 2
+      class persegiPanjang {
+        constructor(panjang, lebar) {
+          this.panjang = panjang;
+          this.lebar = lebar;
+        }
+
+        luas() {
+          return this.panjang * this.lebar;
+        }
+        keliling() {
+          return 2 * (this.panjang + this.lebar);
+        }
+      }
+      const bentuk = new persegiPanjang(7, 4);
+      console.log("luas persegi panjang: " + bentuk.luas());
+      console.log("keliling persegi panjang: " + bentuk.keliling());
+
+      // praktikum 3
+      class mahasiswa {
+        constructor(nama, nim, jurusan) {
+          this.nama = nama;
+          this.nim = nim;
+          this.jurusan = jurusan;
+        }
+        tampilData() {
+          console.log(
+            `Nama saya ${this.nama}, nim saya ${this.nim} dan saya dari jurusan ${this.jurusan}`
+          );
+        }
+      }
+      const mahasiswa1 = new mahasiswa("widia", 123, "teknik informatika");
+      const mahasiswa2 = new mahasiswa("salma", 124, "teknik sipil");
+      mahasiswa1.tampilData();
+      mahasiswa2.tampilData();
+
+      console.log(mahasiswa1);
+
+      // praktikum 4
+      class lingkaran {
+        constructor(jariJari) {
+          this.jariJari = jariJari;
+        }
+        luas() {
+          return 3.14 * this.jariJari ** 2;
+        }
+        keliling() {
+          return 2 * 3.14 * this.jariJari;
+        }
+      }
+      const bentuk2 = new lingkaran(7);
+      console.log("luas lingkaran: " + bentuk2.luas());
+      console.log("keliling lingkaran: " + bentuk2.keliling());
+
+      // praktikum 5
+      class mobil {
+        constructor(merek, tahun, warna) {
+          this.merek = merek;
+          this.tahun = tahun;
+          this.warna = warna;
+        }
+        infoMobil() {
+          console.log(
+            `mobil dengan merek ${this.merek} keluaran tahun ${this.tahun} dengan warna ${this.warna} adalah milik saya`
+          );
+        }
+      }
+      const mobil1 = new mobil("bmw", 2024, "hitam");
+      const mobil2 = new mobil("ferari", 2024, "putih");
+      mobil1.infoMobil();
+      mobil2.infoMobil();
+
+      console.log(mobil1);
+    </script>
+  </body>
+</html>

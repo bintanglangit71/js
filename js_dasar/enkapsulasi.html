@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      // Pertanyaan No 1
+      class Car {
+        #fuel;
+        #speed;
+
+        constructor(brand, fuel, speed) {
+          this.brand = brand;
+          this.fuel = fuel;
+          this.speed = speed;
+        }
+
+        drive(distance) {
+          console.log(`${this.brand} berjalan sejauh ${distance} km`);
+        }
+
+        refuel(amount) {
+          if (amount <= 30) {
+            this.fuel += amount;
+          } else {
+            console.log("Kepenuhan");
+          }
+        }
+      }
+
+      //Pertanyaan No 2
+      class Student {
+        #nis;
+        #score;
+
+        constructor(name, nis, grade, score = 0) {
+          this.name = name;
+          this.nis = nis;
+          this.grade = grade;
+          this.score = score;
+        }
+
+        study(hours) {
+          console.log(`${this.name} belajar selama ${hours} jam`);
+        }
+
+        takeExam(points) {
+          this.score += points;
+        }
+      }
+
+      //Pertanyaan No 3
+      class Product {
+        #stock;
+        #discount;
+        #price;
+        constructor(name, price, stock, discount) {
+          this.name = name;
+          this.price = price;
+          this.stock = stock;
+          this.discount = discount;
+        }
+
+        get price() {
+          return this.#price;
+        }
+
+        get stock() {
+          return this.#stock;
+        }
+
+        get discount() {
+          return this.#discount;
+        }
+
+        set price(value) {
+          if (value < 0) {
+            console.log("Harga tidak boleh negatif!");
+            return;
+          }
+          this.#price = value;
+        }
+
+        set stock(value) {
+          if (value < 0) {
+            console.log("Stok tidak boleh negatif!");
+            return;
+          }
+          this.#stock = value;
+        }
+
+        set discount(value) {
+          if (value < 0 || value > 100) {
+            console.log("Diskon harus antara 0 sampai 100 persen!");
+            return;
+          }
+          this.#discount = value;
+        }
+
+        buy(quantity) {
+          if (this.stock < quantity) {
+            console.log("Stok tidak cukup!");
+            return;
+          }
+          this.stock -= quantity;
+          console.log(`Berhasil membeli ${quantity} ${this.name}`);
+        }
+
+        applyDiscount(percent) {
+          if (percent < 0 || percent > 100) {
+            console.log("diskon tidak valid");
+          }
+          this.discount = percent;
+        }
+
+        updatePrice() {
+          let total = this.#price - (this.#price * this.#discount) / 100;
+          console.log(`${this.name} Harga setelah diskon: ${total}`);
+        }
+      }
+
+      const barang = new Product("Cokelat", 50000, 10, 0);
+
+      barang.applyDiscount(20);
+      barang.updatePrice();
+
+      //Pertanyaan No 4
+      class BankAccount {
+        #balance;
+        #pin;
+        constructor(owner, balance, pin) {
+          this.owner = owner;
+          this.balance = balance;
+          this.pin = pin;
+        }
+
+        deposit(amount) {
+          this.balance += amount;
+        }
+
+        withdraw(amount, pinInput) {
+          if (pinInput === this.pin && this.balance >= amount) {
+            this.balance -= amount;
+            console.log("Penarikan berhasil!");
+          } else {
+            console.log("PIN salah atau saldo kurang!");
+          }
+        }
+      }
+
+      //Pertanyaan No 5
+      class GameCharacter {
+        #health;
+        #power;
+
+        constructor(name, health, power) {
+          this.name = name;
+          this.health = health;
+          this.power = power;
+        }
+
+        attack(enemy) {
+          enemy.health -= this.power;
+        }
+
+        heal(amount) {
+          this.health += amount;
+        }
+      }
+    </script>
+  </body>
+</html>

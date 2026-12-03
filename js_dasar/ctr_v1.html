@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Game CTR Simple</title>
+  </head>
+  <body>
+    <script>
+      const FINISH = 100;
+
+      // 1. CLASS INDUK (Encapsulation: #kecepatan, get, set)
+      class Mobil {
+        #kecepatan;
+        constructor(nama, kecepatan) {
+          this.nama = nama;
+          this.#kecepatan = kecepatan;
+          this.posisi = 0;
+        }
+
+        get kecepatan() {
+          return this.#kecepatan;
+        }
+        set kecepatan(nilai) {
+          if (nilai >= 0) this.#kecepatan = nilai;
+        }
+
+        bergerak() {
+          this.posisi += this.#kecepatan;
+        }
+
+        random() {
+          const acak = Math.random();
+          if (acak < 0.3) {
+            this.posisi = Math.max(0, this.posisi - 8); // Zonk -8m
+            return "kena ZONK (-8m)";
+          } else if (acak < 0.7) {
+            this.bergerak(); // Normal
+            return `maju normal (+${this.#kecepatan}m)`;
+          } else {
+            this.posisi += this.#kecepatan * 2; // Booster 2x
+            return `dapat BOOSTER (+${this.#kecepatan * 2}m)`;
+          }
+        }
+      }
+
+      // 2. 5 CLASS MOBIL TURUNAN (Inheritance)
+      class Ferrari extends Mobil {
+        constructor() {
+          super("Ferrari", 12);
+        }
+      }
+      class Lamborghini extends Mobil {
+        constructor() {
+          super("Lamborghini", 11);
+        }
+      }
+      class Porsche extends Mobil {
+        constructor() {
+          super("Porsche", 10);
+        }
+      }
+      class BMWM3 extends Mobil {
+        constructor() {
+          super("BMW M3", 9);
+        }
+      }
+      class Mercedes extends Mobil {
+        constructor() {
+          super("Mercedes", 8);
+        }
+      }
+
+      const DAFTAR_MOBIL = [Ferrari, Lamborghini, Porsche, BMWM3, Mercedes];
+
+      // 3. FUNGSI PILIH PLAYER
+      function buatPlayer(no) {
+        const nama =
+          prompt(`Nama Player ${no}:`, `Player ${no}`) || `Player ${no}`;
+        const pilih =
+          parseInt(
+            prompt(
+              `${nama}, pilih mobil (1-5):\n1. Ferrari\n2. Lamborghini\n3. Porsche\n4. BMW M3\n5. Mercedes`,
+              no
+            )
+          ) || no;
+        const KelasMobil = DAFTAR_MOBIL[pilih - 1] || Ferrari;
+        return { nama, mobil: new KelasMobil() }; // Langsung pakai objek biasa tanpa class Player
+      }
+
+      // 4. PROGRAM UTAMA
+      const players = [buatPlayer(1), buatPlayer(2)];
+      let pemenang = null;
+      let giliran = 1;
+
+      while (!pemenang) {
+        console.log(`\n--- Giliran ${giliran++} ---`);
+        for (const p of players) {
+          const aksi = p.mobil.random();
+          const pos = Math.min(p.mobil.posisi, FINISH);
+          const lintasan = "-".repeat(Math.floor(pos / 2)) + "🚗";
+
+          console.log(
+            `${p.nama} (${p.mobil.nama}) ${aksi} -> ${pos}/${FINISH}m`
+          );
+          console.log(`[${lintasan.padEnd(51, "-")}]`);
+
+          if (p.mobil.posisi >= FINISH) {
+            pemenang = p;
+            break;
+          }
+        }
+      }
+
+      console.log(
+        `\n🏆 PEMENANG: ${pemenang.nama} dengan ${pemenang.mobil.nama}!`
+      );
+    </script>
+  </body>
+</html>

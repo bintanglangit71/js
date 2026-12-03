@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //   for (let i = 1; i <= 5; i++) {
+      //     console.log("Hello");
+      //   }
+
+      //   for (let i = 0; i < 5; i++) {
+      //     console.log("Hello");
+      //     console.log(i);
+      //   }
+
+      //   for (let i = 5; i >= 1; i--) {
+      //     console.log("Hello");
+      //     console.log(i);
+      //   }
+
+      // for (let i = 5; i >= 1; i--) {
+      //   console.log(i);
+      // }
+
+      //   let i = 1;
+      //   while (i <= 5) {
+      //     console.log("Hello");
+      //     console.log(i);
+      //     i = i + 1;
+      //   }
+
+      //   let i = 0;
+      //   while (i <= 5) {
+      //     console.log("Hello");
+      //     console.log(i);
+      //     i = i + 1;
+      //   }
+
+      //   let i = 1;
+      //   while (i < 5) {
+      //     console.log("Hello");
+      //     console.log(i);
+      //     i = i + 1;
+      //   }
+
+      //   let i = 5;
+      //   while (i > 1) {
+      //     console.log(i);
+      //     i--;
+      //   }
+
+      //   let i = 1;
+      //   do {
+      //     console.log("Hello");
+      //     console.log(i);
+      //     i = i + 1;
+      //   } while (i <= 5);
+
+      //   let i = 10;
+      //   do {
+      //     console.log("Hello");
+      //     i = i + 1;
+      //   } while (i <= 5);
+
+      //   let i = 1;
+      //   do {
+      //     console.log("Hello");
+      //     console.log(i);
+      //   } while (i <= 10);
+
+      // let i = 1;
+      // do {
+      //   i++;
+      //   console.log(i);
+      // } while (i <= 10);
+
+      // Tugas praktikum
+
+      // dasar 1
+      // let n = parseInt(prompt("Masukkan nilai: "));
+      // let i = 1;
+      // while (i <= n) {
+      //   document.writeln(i);
+      //   i++;
+      // }
+
+      // dasar 2
+      // let batasAwal = parseInt(prompt("Masukkan batas awal: "));
+      // let batasAkhir = parseInt(prompt("Masukkan batas akhir: "));
+      // let i = batasAwal;
+      // while (i <= batasAkhir) {
+      //   document.writeln(i);
+      //   i++;
+      // }
+
+      // dasar 3
+      // let batasAwal = parseInt(prompt("Masukkan batas awal: "));
+      // let batasAkhir = parseInt(prompt("Masukkan batas akhir: "));
+      // for (let i = batasAwal; i <= batasAkhir; i++) {
+      //   if (i % 2 == 1) {
+      //     document.writeln(i);
+      //   }
+      // }
+
+      // dasar 4
+      // let batasAwal = parseInt(prompt("Masukkan batas awal: "));
+      // let batasAkhir = parseInt(prompt("Masukkan batas akhir: "));
+      // for (let i = batasAwal; i <= batasAkhir; i++) {
+      //   if (i % 5 == 0) {
+      //     document.writeln(i);
+      //   }
+      // }
+
+      // menengah 1
+      // let total = 0;
+      // let batasAwal = parseInt(prompt("Masukkan batas awal: "));
+      // let batasAkhir = parseInt(prompt("Masukkan batas akhir: "));
+
+      // for (let i = batasAwal; i <= batasAkhir; i++) {
+      //   if (i % 2 == 1) {
+      //     total = total + 1;
+      //   }
+      // }
+      // document.writeln(total);
+
+      // menengah 2
+      // let total = 0;
+      // let batasAwal = parseInt(prompt("Masukkan batas awal: "));
+      // let batasAkhir = parseInt(prompt("Masukkan batas akhir: "));
+
+      // for (let i = batasAwal; i <= batasAkhir; i++) {
+      //   if (i % 2 == 1) {
+      //     total = total + i;
+      //   }
+      // }
+      // document.writeln(total);
+
+      // menengah 3
+      // let total = 0;
+      // let n = parseInt(prompt("Masukkan nilai: "));
+
+      // for (let i = 0; i <= n; i++) {
+      //   total = (total + i) / n;
+      // }
+      // document.writeln(total);
+
+      // menengah 4
+      // let pilihan;
+
+      // do {
+      //     console.log("MENU UTAMA");
+      //     console.log("[1] Luas Segitiga");
+      //     console.log("[2] Luas Persegi Panjang");
+      //     console.log("[3] Exit");
+
+      //     pilihan = parseInt(prompt("Masukkan pilihan:"));
+
+      //     if (pilihan == 1) {
+      //         let alas = parseInt(prompt("Masukkan alas:"));
+      //         let tinggi = parseInt(prompt("Masukkan tinggi:"));
+
+      //         let luas = alas * tinggi / 2;
+
+      //         console.log("Luas Segitiga:", luas);
+
+      //     } else if (pilihan == 2) {
+      //         let panjang = parseInt(prompt("Masukkan panjang:"));
+      //         let lebar = parseInt(prompt("Masukkan lebar:"));
+
+      //         let luas = panjang * lebar;
+
+      //         console.log("Luas Persegi Panjang:", luas);
+
+      //     } else if (pilihan == 3) {
+      //         console.log("Program selesai");
+
+      //     } else {
+      //         console.log("Pilihan tidak tersedia");
+      //     }
+
+      // } while (pilihan != 3);
+
+      //mahir 1
+      // let n = parseInt(prompt("Masukkan nilai n:"));
+      // let hasil = 1;
+
+      // for (let i = 1; i <= n; i++) {
+      //     hasil = hasil * i;
+      // }
+
+      // console.log(n + "! =", hasil);
+
+      //mahir 2
+      // let n = parseInt(prompt("Masukkan nilai n:"));
+      // let hasil = 1;
+      // let teks = "";
+
+      // for (let i = n; i >= 1; i--) {
+      //     hasil = hasil * i;
+
+      //     teks = teks + i;
+
+      //     if (i > 1) {
+      //         teks = teks + "*";
+      //     }
+      // }
+
+      // console.log(n + "! = " + teks + " = " + hasil);
+
+      //mahir 3
+      // let n = parseInt(prompt("Masukkan banyak deret:"));
+
+      // let a = 0;
+      // let b = 1;
+
+      // for (let i = 1; i <= n; i++) {
+      //     console.log(a);
+
+      //     let c = a + b;
+      //     a = b;
+      //     b = c;
+      // }
+
+      //mahir 4
+      // let a = parseInt(prompt("Masukkan bilangan pertama:"));
+      // let b = parseInt(prompt("Masukkan bilangan kedua:"));
+
+      // while (b != 0) {
+      //     let sisa = a % b;
+      //     a = b;
+      //     b = sisa;
+      // }
+
+      // console.log("PBT =", a);
+
+      //mahir 5
+      // let rumana = 0;
+      // let muhidin = 0;
+
+      // let usernameBenar = "admin";
+      // let passwordBenar = "12345";
+
+      // let pilihan;
+
+      // do {
+      //     console.log("KANDIDAT KETUA KELAS");
+      //     console.log("[1] Rumana");
+      //     console.log("[2] Muhidin");
+      //     console.log("[3] Cetak Rekap");
+
+      //     pilihan = parseInt(prompt("Masukkan pilihan:"));
+
+      //     if (pilihan == 1) {
+      //         rumana++;
+      //         console.log("Suara untuk Rumana berhasil ditambahkan");
+
+      //     } else if (pilihan == 2) {
+      //         muhidin++;
+      //         console.log("Suara untuk Muhidin berhasil ditambahkan");
+
+      //     } else if (pilihan == 3) {
+      //         let username = prompt("Masukkan username:");
+      //         let password = prompt("Masukkan password:");
+
+      //         if (username == usernameBenar && password == passwordBenar) {
+      //             console.log("HASIL REKAPITULASI");
+      //             console.log("Rumana:", rumana, "suara");
+      //             console.log("Muhidin:", muhidin, "suara");
+      //         } else {
+      //             console.log("Username atau password salah");
+      //         }
+
+      //     } else {
+      //         console.log("Pilihan tidak tersedia");
+      //     }
+
+      // } while (pilihan != 3);
+
+      //mahir 6 a
+      // let n = parseInt(prompt("Masukkan nilai n:"));
+
+      // for (let i = 1; i <= n; i++) {
+      //     let pola = "";
+
+      //     for (let j = 1; j <= i; j++) {
+      //         pola = pola + "*";
+      //     }
+
+      //     console.log(pola);
+      // }
+
+      // let n = parseInt(prompt("Masukkan nilai n:"));
+      // for (let i = 1; i <= n; i++) {
+      //     let pola = "";
+
+      //     for (let j = 1; j <= n - i + 2; j++) {
+      //         pola = pola + "0";
+      //     }
+
+      //     for (let k = 1; k <= (2 * i - 1); k++) {
+      //         pola = pola + "*";
+      //     }
+
+      //     console.log(pola);
+      // }
+
+      //mahir 6 b
+      // let n = parseInt(prompt("Masukkan nilai n:"));
+
+      // for (let i = 1; i <= n; i++) {
+      //     let pola = "";
+
+      //     for (let j = 1; j < i; j++) {
+      //         pola = pola + "0";
+      //     }
+
+      //     pola = pola + "*";
+
+      //     console.log(pola);
+      // }
+
+      //mahir 6 c
+      // let n = parseInt(prompt("Masukkan nilai ganjil:"));
+
+      // for (let i = 1; i <= n; i++) {
+      //     let pola = "";
+
+      //     for (let j = 1; j <= n; j++) {
+
+      //         if (i == j || i + j == n + 1) {
+      //             pola = pola + "*";
+      //         } else {
+      //             pola = pola + "0";
+      //         }
+
+      //     }
+
+      //     console.log(pola);
+      // }
+    </script>
+  </body>
+</html>

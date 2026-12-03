@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //   class Employee {
+      //     sayHello(name) {
+      //       console.log(`Hai ${name}, namaku ${this.firstName}`);
+      //     }
+      //   }
+      //   class Manager extends Employee {}
+
+      //   const lamira = new Manager();
+      //   lamira.firstName = "lamira";
+      //   lamira.sayHello("cindy");
+
+      // membuat class
+      //   class Employee {
+      //     constructor(firstName) {
+      //       this.firstName = firstName;
+      //     }
+
+      //     sayHello(name) {
+      //       console.log(`Hai ${name}, namaku ${this.firstName}`);
+      //     }
+      //   }
+      //   class Manager extends Employee {
+      //     constructor(firstName, lastName) {
+      //       super(firstName);
+      //       this.lastName = lastName;
+      //     }
+      //     sayBye(name) {
+      //       super.sayHello(name);
+      //       console.log(`selamat tinggal ${name}`);
+      //     }
+      //   }
+
+      //   const lamira = new Manager("lamira", "zahirah");
+      //   lamira.sayHello("lita");
+      //   lamira.sayBye("anggun");
+
+      // praktikum1
+      class Animal {
+        constructor(name, sound) {
+          this.name = name;
+          this.sound = sound;
+        }
+        makeSound() {}
+      }
+
+      class Dog extends Animal {
+        constructor(name, sound, breed) {
+          super(name, sound);
+          this.breed = breed;
+        }
+        makeSound() {
+          console.log(
+            `Anjing bernama ${this.name} yang berjenis ${this.breed} bersuara ${this.sound}`
+          );
+        }
+      }
+      const oreo = new Dog("oreo", "gukguk", "husky");
+      oreo.makeSound();
+
+      // praktikum2
+      class Book {
+        constructor(title, author, year) {
+          this.title = title;
+          this.author = author;
+          this.year = year;
+        }
+
+        bookDetails() {
+          console.log(
+            `Buku ini berjudul ${this.title} penulisnya bernama ${this.author} di terbitkan pada tahun ${this.year}`
+          );
+        }
+      }
+
+      class Ebook extends Book {
+        constructor(title, author, year, price) {
+          super(title, author, year);
+          this.price = price;
+        }
+
+        bookDetails() {
+          super.bookDetails();
+          console.log(`harganya adalah ${this.price}`);
+        }
+      }
+      const buku = new Ebook(
+        "Sisi Tergelap Surga",
+        "Brian Khrisna",
+        2023,
+        99000
+      );
+      buku.bookDetails();
+
+      // praktikum3
+      class Employee {
+        constructor(nama, gaji) {
+          this.nama = nama;
+          this.gaji = gaji;
+        }
+        hitungGajiTahunan() {
+          return this.gaji * 12;
+        }
+      }
+
+      class Manager extends Employee {
+        constructor(nama, gaji, departemen) {
+          super(nama, gaji);
+          this.departemen = departemen;
+        }
+        hitungGajiTahunan() {
+          const hitunganGaji = super.hitungGajiTahunan();
+          const bonus = 0.1 * hitunganGaji;
+          const total = hitunganGaji + bonus;
+          return total;
+        }
+      }
+
+      const widia = new Manager("Widia", 1000000, "Staf IT");
+      console.log(`Nama Pegawai: ${widia.nama}`);
+      console.log(`Departemen: ${widia.departemen}`);
+      console.log(`Gaji Pokok: ${widia.gaji}`);
+      console.log(`Gaji Tahunan: ${widia.hitungGajiTahunan()}`);
+
+      const salma = new Manager("Salma", 1500000, "Marketing");
+      console.log(`Nama Pegawai: ${salma.nama}`);
+      console.log(`Departemen: ${salma.departemen}`);
+      console.log(`Gaji Pokok: Rp ${salma.gaji}`);
+      console.log(`Gaji Tahunan: Rp ${salma.hitungGajiTahunan()}`);
+
+      // praktikum4
+      class Product {
+        constructor(idProduk, name, price) {
+          this.idProduk = idProduk;
+          this.name = name;
+          this.price = price;
+        }
+        totalHarga(kuantitas) {
+          return this.price * kuantitas;
+        }
+      }
+      class ElectronicProduct extends Product {
+        constructor(idProduk, name, price, masaGaransi) {
+          super(idProduk, name, price);
+          this.masaGaransi = masaGaransi;
+        }
+        totalHarga(kuantitas) {
+          const harga = super.totalHarga(kuantitas);
+          const hargaTotal = harga + this.masaGaransi;
+          return hargaTotal;
+        }
+      }
+      const laptop = new ElectronicProduct(1, "Laptop", 13000000, 12);
+      console.log(
+        `Harga ${laptop.name} dengan masa garansi adalah ${laptop.totalHarga(
+          2
+        )}`
+      );
+
+      // praktikum5
+      class BankAccount {
+        constructor(nomorRekening, namaNasabah, saldo) {
+          this.nomorRekening = nomorRekening;
+          this.namaNasabah = namaNasabah;
+          this.saldo = saldo;
+        }
+
+        setor(jumlah) {
+          this.saldo = this.saldo + jumlah;
+          return this.saldo;
+        }
+
+        tarik(jumlah) {
+          if (jumlah > this.saldo) {
+            console.log("saldo tidak cukup");
+          } else {
+            this.saldo = this.saldo - jumlah;
+            return this.saldo;
+          }
+        }
+
+        transfer(jumlah, penerima) {
+          if (jumlah > this.saldo) {
+            console.log("saldo tidak cukup");
+          } else {
+            this.saldo = this.saldo - jumlah;
+            penerima.setor(jumlah);
+            return this.saldo;
+          }
+        }
+      }
+
+      const bening = new BankAccount(123, "Bening Naydili", 0);
+      const ais = new BankAccount(125, "Nur Ais", 0);
+
+      bening.setor(1000000);
+      console.log(`saldo bening setelah setor ${bening.saldo}`);
+
+      bening.transfer(5000, ais);
+      console.log(`saldo bening setelah transfer ${bening.saldo}`);
+      console.log(`saldo ais setelah ditransfer ${ais.saldo}`);
+    </script>
+  </body>
+</html>

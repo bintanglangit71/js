@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // class cetakNama {
+      //   #name;
+
+      //   constructor(name) {
+      //     this.#name = name;
+      //   }
+
+      //   get getName() {
+      //     return this.#name;
+      //   }
+      //   #sayHi(name) {
+      //     console.log(`Hi, ${name}`);
+      //   }
+      //   #sayBye() {
+      //     console.log("Good bye!");
+      //   }
+      //   say(name) {
+      //     if (name) {
+      //       this.#sayHi(name);
+      //     } else {
+      //       this.#sayBye();
+      //     }
+      //   }
+      // }
+
+      // let nama1 = new cetakNama("Lamira");
+      // console.log(`${nama1.getName}`);
+      // nama1.name = "Jibril";
+      // console.log(`${nama1.getName}`);
+      // nama1.say("daffa");
+      // nama1.say();
+
+      // class Animal {
+      //   _name;
+
+      //   constructor(name) {
+      //     this._name = name;
+      //   }
+
+      //   get getName() {
+      //     return this._name;
+      //   }
+
+      //   set setName(value) {
+      //     this._name = value;
+      //   }
+      // }
+
+      // let nama2 = new Animal("kucing");
+      // console.log(`${nama2.getName}`);
+      // nama2.setName = "anjing";
+      // console.log(`${nama2.getName}`);
+
+      class cetakNama {
+        #name;
+        #nis;
+
+        constructor(name, nis) {
+          this.#name = name;
+          this.#nis = nis;
+        }
+
+        get getName() {
+          return this.#name;
+        }
+
+        get getNis() {
+          return this.#nis;
+        }
+
+        set setName(value) {
+          if (value.length < 3) {
+            console.log("Nama terlalu pendek");
+          } else {
+            this.#name = value;
+          }
+        }
+        set setNis(value) {
+          if (value.length != 8) {
+            console.log("NIS harus 8 digit");
+          } else {
+            this.#nis = value;
+          }
+        }
+      }
+
+      let nama1 = new cetakNama("Daps", "09876543");
+      nama1.setName = "dapw";
+      nama1.setNis = "12345678";
+
+      console.log(`${nama1.getName}`);
+      console.log(`${nama1.getNis}`);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function tambah(a, b) {
+        return a + b;
+      }
+
+      function kurang(a, b) {
+        return a - b;
+      }
+
+      function kali(a, b) {
+        return a * b;
+      }
+
+      function bagi(a, b) {
+        return a / b;
+      }
+
+      let pilihan = prompt(
+        "Pilih operasi:\n" +
+          "1. Penjumlahan\n" +
+          "2. Pengurangan\n" +
+          "3. Perkalian\n" +
+          "4. Pembagian"
+      );
+      let angka1 = Number(prompt("Masukkan angka pertama:"));
+      let angka2 = Number(prompt("Masukkan angka kedua:"));
+      let hasil;
+
+      if (pilihan == "1") {
+        hasil = tambah(angka1, angka2);
+      } else if (pilihan == "2") {
+        hasil = kurang(angka1, angka2);
+      } else if (pilihan == "3") {
+        hasil = kali(angka1, angka2);
+      } else if (pilihan == "4") {
+        if (angka2 == 0) {
+          alert("Tidak bisa dibagi dengan nol!");
+        } else {
+          hasil = bagi(angka1, angka2);
+        }
+      } else {
+        alert("Pilihan tidak tersedia!");
+      }
+
+      if (hasil !== undefined) {
+        alert("Hasil perhitungan: " + hasil);
+      }
+    </script>
+  </body>
+</html>
